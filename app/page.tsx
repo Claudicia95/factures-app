@@ -73,7 +73,7 @@ export default function Page() {
                 onChange={(e) => setInvoiceName(e.target.value)}
               />
               {!isNameValid && <p className="text-red-500 text-sm mt-1">Le nom de la facture doit faire entre 1 et 64 caractères.</p>}
-              <button className="btn btn-primary mt-4" disabled={!isNameValid || invoiceName.length === 0} onClick={handleCreateInvoice}>
+              <button className="btn btn-primary mt-4" disabled={!isNameValid || invoiceName.length === 0} >
                 Créer la facture
               </button>
 
