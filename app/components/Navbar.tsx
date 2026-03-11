@@ -28,7 +28,7 @@ const authLink = (href: string) =>
 
 const renderLinks = (className: string) => 
     navLink.map(({ href, label }) => {
-        return <Link href={href} key={href} className={`${className} ${authLink(href) ? "text-blue-500" : "text-gray-500"}`}>
+        return <Link href={href} key={href} className={`${className} ${authLink(href) ? "text text-accent" : "text-accent-content"}`}>
             {label}
         </Link>
     }

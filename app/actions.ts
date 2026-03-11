@@ -38,6 +38,7 @@ const generateUniqueId = async () => {
 }
 
 export async function createEmptyInvoice(email: string, name: string) {
+
     try {
         const user = await prisma.user.findUnique({
             where: {
@@ -67,5 +68,59 @@ export async function createEmptyInvoice(email: string, name: string) {
 
     } catch (error) {
         console.error("Erreur lors de la création de la facture:", error);
+    }
+}
+
+export async function getInvoicesByEmail(email: string) { 
+    if (!email) return;
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                email: email
+            },
+            include:{
+                invoices: {
+                    include : {
+                        lines: true,
+                    }
+                }
+            }
+        })
+        // Statuts possibles :
+        // 1: Brouillon
+        // 2: En attente
+        // 3: Payée
+        // 4: Annulée
+        // 5: Impayé
+        if(user) {
+            const today = new Date();
+
+            const updatedInvoices = await Promise.all(               
+                user.invoices.map(async (invoice) => {
+                    const dueDate = new Date(invoice.dueDate);
+                        if(
+                            dueDate < today && invoice.status == 2
+                        ){
+                    const updatedInvoice = await prisma.invoice.update({
+                        where: {
+                            id: invoice.id
+                        },
+                        data: {
+                            status: 5
+                        },
+                        include: {
+                            lines: true,
+                        }   
+                    });
+                    return updatedInvoice
+                }
+                return invoice
+             }) 
+         );
+            return updatedInvoices
+        }
+        
+    }catch (error) {
+        console.error("Erreur lors de la récupération des factures:", error);
     }
 }
