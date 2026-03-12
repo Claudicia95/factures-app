@@ -5,3 +5,7 @@
   root: ":root";
   logs: true;
 }
+.scrollable{
+  overflow-y: auto;
+  max-height: 400px;
+}

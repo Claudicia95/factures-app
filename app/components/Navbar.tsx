@@ -28,7 +28,7 @@ const authLink = (href: string) =>
 
 const renderLinks = (className: string) => 
     navLink.map(({ href, label }) => {
-        return <Link href={href} key={href} className={`${className} ${authLink(href) ? "text text-accent" : "text-accent-content"}`}>
+        return <Link href={href} key={href} className={`${className} ${authLink(href) ? "text text-info" : "text-info-content"}`}>
             {label}
         </Link>
     }
@@ -38,7 +38,7 @@ const renderLinks = (className: string) =>
     <div className='border-b border-base-300 px-5 md:px-[10%] py-4'>
         <div className='flex justify-between items-center'>
             <div className='flex items-center'>
-                <div className='bg-accent-content text-accent rounded-full p-2'>
+                <div className='bg-info-content text-info rounded-full p-2'>
                     <Layers className="w-6 h-6" />
                 </div>
                     <span className='ml-3 font-bold text-2xl italic'>

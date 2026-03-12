@@ -1,6 +1,6 @@
 import { Invoice } from '@/type';
 import { CheckCircle, Clock, FileText, SquareArrowDownRight, XCircle } from 'lucide-react';
-import Link from 'next/dist/client/link';
+import Link from 'next/link';
 import React from 'react'
 
 type InvoicesComponentsProps = {
@@ -56,15 +56,15 @@ const InvoicesComponents : React.FC<InvoicesComponentsProps> = ({ invoice, index
     }
 
   return (
-    <div className='border border-accent rounded-xl flex justify-center flex-col items-center bg-base-200 p-5'>
+    <div className='border border-info rounded-xl flex justify-center flex-col items-center bg-base-200 p-5'>
       <div className='flex justify-between items-center w-full'>
         <div>{getStatusBadge(invoice.status)}</div>
-        <Link href={`/invoices/${invoice.id}`} className='btn btn-accent btn-sm' >
+        <Link href={`/invoice/${invoice.id}`} className='btn btn-info btn-sm' >
           Plus
           <SquareArrowDownRight className='w-4' />
         </Link>
       </div>
-      <div className='font-bold text-accent-content rounded-full p-2 mt-2'>
+      <div className='font-bold text-info-content rounded-full p-2 mt-2'>
         <div className=''>
             <div className='stat-title'>
                 <div className='uppercase text-sm'>FACT-{invoice.id}</div>

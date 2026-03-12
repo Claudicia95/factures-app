@@ -92,12 +92,12 @@ export default function Page() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-            <div className="cursor-pointer border border-accent rounded-xl flex justify-center flex-col items-center bg-base-200 p-5" 
+            <div className="cursor-pointer border border-info rounded-xl flex justify-center flex-col items-center bg-base-200 p-5" 
             onClick={()=>(document.getElementById('my_modal_3') as HTMLDialogElement).showModal()}>
-              <div className="font-bold text-accent rounded-full p-2">
+              <div className="font-bold text-info rounded-full p-2">
                 Créer une facture(max 64 caractères)
               </div>
-                <div className='bg-accent-content text-accent rounded-full p-2 mt-2'>
+                <div className='bg-info-content text-info rounded-full p-2 mt-2'>
                     <Layers className="w-6 h-6" />
                 </div>
             </div>
