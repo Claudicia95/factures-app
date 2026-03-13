@@ -18,12 +18,21 @@ const TVAControl : React.FC<Props> = ({invoice , setInvoice}) => {
             })
         }
 
-        const handleTvaRateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        /* const handleTvaRateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             setInvoice({
-
+                
                 ...invoice,
                 vatRate: parseFloat(e.target.value)
             })
+        } */
+
+        const handleTvaRateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value
+
+        setInvoice({
+            ...invoice,
+            vatRate: value === "" ? 0 : parseFloat(value)
+        })
         }
 
   return (
@@ -39,6 +48,7 @@ const TVAControl : React.FC<Props> = ({invoice , setInvoice}) => {
             value={invoice.vatRate}
             className='input input-sm input-bordered w-16 ml-2'
             onChange={handleTvaRateChange}
+            min={0}
         />
       )}
     </div>

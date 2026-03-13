@@ -39,12 +39,17 @@ const InvoiceLines :React.FC<Props> = ({invoice , setInvoice}) => {
 
         const handleUnitPriceChange = ( index:number, value:string) => {
         const updateLines = [...invoice.lines]
-        updateLines[index].quantity = value === "" ? 0 : parseInt(value)
+        updateLines[index].unitPrice = value === "" ? 0 : parseInt(value)
         setInvoice({...invoice, lines: updateLines})
                         
-
     }
 
+        const handleRemoveLine = ( index:number) => {
+        const updateLines = invoice.lines.filter((_, i) => i !== index)
+        setInvoice({...invoice, lines: updateLines})                     
+
+    }
+    
   return (
       <div className='h-fit bg-base-200 p-5 rounded-xl w-full'>
         <div className='flex justify-between items-center mb-4'>
@@ -98,7 +103,8 @@ const InvoiceLines :React.FC<Props> = ({invoice , setInvoice}) => {
                        </td>
 
                         <td>
-                            <button className='btn btn-sm btn-circle btn-info'>
+                            <button onClick={() => handleRemoveLine(index)}
+                            className='btn btn-sm btn-circle btn-info'>
                                 <Trash className="w-4"/>
                             </button>
                         </td>
