@@ -1,0 +1,63 @@
+RAPPORT D'ANALYSE DE PROJET
+-----------------------------
+📋 INFORMATIONS GÉNÉRALES DU PROJET
+Nom du projet : merCiuM (Facturation)
+
+Type de projet : Application web de gestion de factures
+
+Architecture :
+
+Frontend : React avec Next.js
+
+Backend : Next.js API routes + Prisma ORM
+
+Base de données : SQL (via Prisma)
+
+Authentification : Clerk
+
+Structure : Monorepo avec App Router de Next.js
+
+************************************************************
+
+🎯 OBJECTIF DU PROJET
+--------------------
+L'application merCiuM est un système de gestion de factures permettant aux utilisateurs de :
+
+Créer, modifier et consulter des factures
+
+Gérer les lignes de facturation (produits/services)
+
+Calculer automatiquement les totaux (HT, TVA, TTC)
+
+Suivre le statut des factures (brouillon, en attente, payée, etc.)
+
+Gérer la TVA (activation/désactivation, taux personnalisable)
+
+ ***************************************************************
+📚 TERMINOLOGIE TECHNIQUE UTILISÉE
+----------------------------------
+Types/Interfaces Principales
+Terme	Description
+Invoice	Entité principale représentant une facture
+Line	Ligne de facturation (produit/service avec quantité et prix)
+Status	État de la facture (1=Brouillon, 2=En attente, 3=Payée, 4=Annulée, 5=Impayé)
+Composants React
+Composant	Rôle
+InvoicesComponents	Affiche une carte individuelle de facture
+Navbar	Barre de navigation avec gestion utilisateur
+TVAControl	Contrôle pour activer/définir le taux de TVA
+Wrapper	Layout global avec navbar et marges responsives
+Technologies Utilisées
+Technologie	Utilisation
+Next.js 14+	Framework React avec App Router
+TypeScript	Typage statique pour plus de robustesse
+Tailwind CSS	Stylisation avec classes utilitaires
+DaisyUI	Composants UI basés sur Tailwind
+Clerk	Authentification et gestion des utilisateurs
+Prisma	ORM pour interagir avec la base de données
+Lucide React	Bibliothèque d'icônes
+SQL	Base de données relationnelle
+
+
+***************************************************************
+NB: La redirection après suppression n'est pas encore gérée correctement.
